@@ -1,0 +1,18 @@
+{
+  "name": "NEXUS REALITY — Spatial OS",
+  "short_name": "NEXUS",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b1b",
+  "theme_color": "#070b1b",
+  "description": "مساحة رقمية ثلاثية الأبعاد",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
