@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<meta name="description" content="NEXUS REALITY — مساحة رقمية مكانية ثلاثية الأبعاد">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>NEXUS REALITY 0.2</title>
+<style>
+:root{--bg:#070b18;--panel:rgba(15,24,48,.78);--line:rgba(166,190,255,.18);--txt:#edf3ff;--muted:#9cafd1;--cyan:#6ef0e2;--violet:#9ba8ff;--side:250px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,"Noto Sans Arabic",Arial,sans-serif}
+body{background:radial-gradient(ellipse at 12% 18%,#27336b88,transparent 38%),radial-gradient(ellipse at 86% 82%,#07505a66,transparent 36%),#070b18}
+button,input,textarea{font:inherit}button{color:var(--txt);background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:13px;padding:10px 13px;cursor:pointer;transition:.2s}button:active{transform:scale(.97)}button:hover{border-color:#75e9e0aa;background:#ffffff12}.primary{background:linear-gradient(115deg,#9caaff,#66efdf);color:#07101b;border:0;font-weight:800}.danger{border-color:#ff7e8c66;color:#ffb0ba}.muted{color:var(--muted)}.tiny{font-size:12px}
+#app{height:100dvh;display:grid;grid-template-rows:64px 1fr;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);background:#080d1cbb;backdrop-filter:blur(18px);z-index:20}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px}.logoMark{width:36px;height:36px;border-radius:12px;background:linear-gradient(140deg,#9caaff,#5df1dd);display:grid;place-items:center;color:#081020;font-size:20px;box-shadow:0 0 28px #79e8e755}
+.topActions{display:flex;gap:8px;align-items:center}.status{font-size:12px;color:var(--cyan);padding:7px 10px;border:1px solid #69e6d533;border-radius:30px}
+.shell{display:grid;grid-template-columns:var(--side) 1fr;min-height:0}
+aside{padding:16px 13px;border-left:1px solid var(--line);background:#080e20aa;backdrop-filter:blur(18px);z-index:10;overflow:auto}
+.groupTitle{font-size:11px;color:#8095bd;letter-spacing:1.5px;margin:18px 8px 8px}
+.nav{width:100%;display:flex;align-items:center;gap:11px;text-align:right;margin:5px 0;background:transparent;border-color:transparent}.nav.active{background:#9baaff18;border-color:#9baaff3b;color:#dce6ff}.nav i{font-style:normal;width:25px;text-align:center;color:var(--cyan)}
+.sideFoot{margin-top:24px;padding:13px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;line-height:1.8}
+main{position:relative;min-width:0;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;z-index:3;pointer-events:none;inset:0}
+.hero{position:absolute;top:25px;right:28px;max-width:390px;pointer-events:auto}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:3px}.hero h1{font-size:clamp(25px,4vw,43px);line-height:1.2;margin:8px 0}.hero p{color:#b5c4e2;line-height:1.8;margin:8px 0 15px;font-size:14px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.bottomBar{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:4}
+.bottomBar>*{pointer-events:auto}.dock{display:flex;gap:8px;padding:8px;background:#101a35b8;border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(18px)}
+.dock button{min-width:45px;font-size:18px;padding:10px}
+.clock{font-size:13px;color:#b6c5e4;background:#101a35b8;border:1px solid var(--line);border-radius:14px;padding:10px 13px}
+.window{position:absolute;z-index:8;width:min(340px,calc(100vw - 34px));min-height:170px;background:linear-gradient(145deg,#17264beF,#0b142beF);border:1px solid #a9bdff45;border-radius:18px;box-shadow:0 22px 70px #0008, inset 0 1px #ffffff18;backdrop-filter:blur(22px);overflow:hidden;resize:both;min-width:245px}
+.window.hidden{display:none}.winHead{display:flex;justify-content:space-between;align-items:center;padding:12px 13px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;font-weight:750}.winHead span{display:flex;gap:8px;align-items:center}.winClose{padding:3px 9px;border-radius:9px}.winBody{padding:14px;max-height:55vh;overflow:auto;color:#dce7ff}.winBody textarea,.winBody input{width:100%;background:#080f22;border:1px solid var(--line);border-radius:11px;color:white;padding:11px;outline:none}.winBody textarea{min-height:120px;resize:vertical;line-height:1.7}.winBody p{line-height:1.8;color:#b9c9e7}.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.tileGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{padding:13px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}.tile b{display:block;font-size:19px;margin-bottom:5px;color:var(--cyan)}
+#toast{position:absolute;z-index:30;bottom:95px;left:50%;transform:translateX(-50%);background:#15264b;border:1px solid #91aaff55;border-radius:14px;padding:11px 16px;max-width:90vw;text-align:center;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1}
+#cameraLayer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:none;opacity:.62}
+#stage.cameraMode{z-index:2}
+#mobileMenu{display:none}
+@media(max-width:800px){:root{--side:0px}#app{grid-template-rows:58px 1fr}.shell{grid-template-columns:1fr}aside{position:absolute;top:58px;bottom:0;right:0;width:min(290px,85vw);transform:translateX(110%);transition:.25s;z-index:18;border-left:1px solid var(--line);box-shadow:-20px 0 60px #0008}aside.open{transform:translateX(0)}#mobileMenu{display:inline-block}.hero{top:22px;right:18px;left:18px}.hero p{max-width:320px}.bottomBar{bottom:12px;left:10px;right:10px}.dock{gap:4px;padding:6px}.dock button{min-width:39px;padding:9px}.clock{display:none}.status{display:none}}
+@media(max-height:650px){.hero p{display:none}.hero h1{font-size:25px}.hero{top:12px}.bottomBar{bottom:7px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="logo"><div class="logoMark">N</div><span>NEXUS <span style="color:#9eacd0">REALITY</span><small class="muted" style="font-size:10px;letter-spacing:1px"> &nbsp; 0.2 SPATIAL OS</small></span></div>
+  <div class="topActions"><span class="status" id="connection">● النظام جاهز</span><button id="mobileMenu" aria-label="القائمة">☰</button><button id="helpBtn">؟</button><button class="primary" id="newWindow">＋ نافذة</button></div>
+</header>
+<div class="shell">
+<aside id="sidebar">
+  <div class="groupTitle">مساحة العمل</div>
+  <button class="nav active" data-action="home"><i>◈</i> النظرة العامة</button>
+  <button class="nav" data-action="notes"><i>▤</i> الملاحظات المكانية</button>
+  <button class="nav" data-action="calculator"><i>⌗</i> الحاسبة</button>
+  <button class="nav" data-action="library"><i>▧</i> مكتبتي</button>
+  <div class="groupTitle">الواقع الممتد</div>
+  <button class="nav" data-action="ar"><i>◎</i> وضع الواقع المعزز</button>
+  <button class="nav" data-action="camera"><i>◉</i> كاميرا البيئة</button>
+  <button class="nav" data-action="voice"><i>♬</i> الأوامر الصوتية</button>
+  <div class="groupTitle">النظام</div>
+  <button class="nav" data-action="settings"><i>⚙</i> الإعدادات</button>
+  <button class="nav" data-action="about"><i>ⓘ</i> حول NEXUS</button>
+  <div class="sideFoot"><b style="color:var(--cyan)">NEXUS CORE</b><br><span class="tiny muted">مساحة رقمية محلية وخاصة.<br>بياناتك تحفظ على هذا الجهاز.</span></div>
+</aside>
+<main>
+  <canvas id="stage"></canvas>
+  <video id="cameraLayer" autoplay playsinline muted></video>
+  <div class="hud">
+    <section class="hero">
+      <div class="eyebrow">YOUR DIGITAL UNIVERSE</div>
+      <h1>مساحتك الرقمية،<br><span style="color:var(--cyan)">بلا حدود.</span></h1>
+      <p>بيئة ثلاثية الأبعاد لتنظيم أفكارك وأدواتك، مع تجربة واقع معزز على الأجهزة والمتصفحات المدعومة.</p>
+      <div class="quick">
+        <button class="primary" data-action="ar">◎ ابدأ AR</button>
+        <button data-action="notes">＋ ملاحظة</button>
+        <button data-action="library">▦ مكتبتي</button>
+      </div>
+    </section>
+  </div>
+  <div class="bottomBar">
+    <div class="dock">
+      <button title="الرئيسية" data-action="home">⌂</button>
+      <button title="ملاحظة" data-action="notes">▤</button>
+      <button title="حاسبة" data-action="calculator">⌗</button>
+      <button title="مكتبتي" data-action="library">▧</button>
+      <button title="واقع معزز" data-action="ar">◎</button>
+      <button title="صوت" data-action="voice">♬</button>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+  <div id="toast" role="status"></div>
+</main>
+</div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=(msg)=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),3000)};
+const clock=()=>$('#clock').textContent=new Intl.DateTimeFormat('ar-IQ',{hour:'2-digit',minute:'2-digit'}).format(new Date());
+clock();setInterval(clock,1000);
+
+const canvas=$('#stage'), scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x070b18,.035);
+const camera=new THREE.PerspectiveCamera(55,1,.1,100);camera.position.set(0,1.5,7);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+scene.add(new THREE.HemisphereLight(0x9cbaff,0x10152c,2));
+const key=new THREE.PointLight(0x72eee2,35,18);key.position.set(3,3,3);scene.add(key);
+const fill=new THREE.PointLight(0x818bff,28,18);fill.position.set(-3,-1,2);scene.add(fill);
+const world=new THREE.Group();scene.add(world);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.12,5),new THREE.MeshPhysicalMaterial({color:0x7188ff,metalness:.28,roughness:.18,transmission:.18,thickness:.7,clearcoat:1,clearcoatRoughness:.1,emissive:0x101d55,emissiveIntensity:.45}));
+world.add(core);
+const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.22,2),new THREE.MeshBasicMaterial({color:0x78eade,wireframe:true,transparent:true,opacity:.17}));world.add(wire);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.72,.008,8,180),new THREE.MeshBasicMaterial({color:0x7feee1,transparent:true,opacity:.55}));ring.rotation.x=1.15;world.add(ring);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.05,.005,8,180),new THREE.MeshBasicMaterial({color:0x8295ff,transparent:true,opacity:.38}));ring2.rotation.set(.5,.6,.8);world.add(ring2);
+const stars=new THREE.BufferGeometry(),positions=[];
+for(let i=0;i<700;i++){positions.push((Math.random()-.5)*32,(Math.random()-.5)*22,(Math.random()-.5)*22)}
+stars.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+const starField=new THREE.Points(stars,new THREE.PointsMaterial({color:0xb9caff,size:.018,transparent:true,opacity:.75}));scene.add(starField);
+const grid=new THREE.GridHelper(35,45,0x47618d,0x253758);grid.position.y=-2.2;grid.material.transparent=true;grid.material.opacity=.17;scene.add(grid);
+let arMode=false,reticle=null,hitSource=null,localSpace=null,videoStream=null,rafClock=new THREE.Clock();
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);resize();
+renderer.setAnimationLoop((time,frame)=>{
+  const dt=Math.min(rafClock.getDelta(),.04);
+  if(!arMode){world.rotation.y+=dt*.12;core.rotation.y+=dt*.16;wire.rotation.y-=dt*.08;ring.rotation.z+=dt*.09;ring2.rotation.x+=dt*.05;starField.rotation.y+=dt*.003;}
+  if(frame&&hitSource&&localSpace&&reticle){const hits=frame.getHitTestResults(hitSource);if(hits.length){const pose=hits[0].getPose(localSpace);reticle.visible=true;reticle.matrix.fromArray(pose.transform.matrix)}else reticle.visible=false;}
+  renderer.render(scene,camera);
+});
+function panel(title,icon,body,x=20,y=95){
+ const el=document.createElement('section');el.className='window';el.style.left=x+'px';el.style.top=y+'px';
+ el.innerHTML=`<div class="winHead"><span><b>${icon}</b>${title}</span><button class="winClose" aria-label="إغلاق">×</button></div><div class="winBody">${body}</div>`;
+ document.querySelector('main').append(el);
+ el.querySelector('.winClose').onclick=()=>el.remove();
+ const head=el.querySelector('.winHead');let drag=null;
+ head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,l:el.offsetLeft,t:el.offsetTop};head.setPointerCapture(e.pointerId)});
+ head.addEventListener('pointermove',e=>{if(!drag)return;const main=document.querySelector('main').getBoundingClientRect();el.style.left=Math.max(0,Math.min(main.width-el.offsetWidth,drag.l+e.clientX-drag.x))+'px';el.style.top=Math.max(0,Math.min(main.height-60,drag.t+e.clientY-drag.y))+'px'});
+ head.addEventListener('pointerup',()=>drag=null);return el;
+}
+const saved=()=>{try{return JSON.parse(localStorage.getItem('nexus_notes')||'[]')}catch{return []}};
+function notesPanel(){const notes=saved();const p=panel('الملاحظات المكانية','▤',`<p>اكتب فكرة أو ملاحظة. تُحفظ محلياً على هذا الجهاز.</p><textarea id="noteText" placeholder="اكتب ملاحظتك هنا..."></textarea><div class="row"><button class="primary" id="saveNote">حفظ الملاحظة</button><button id="clearNote">تفريغ</button></div><div id="noteList" style="margin-top:12px"></div>`,24,105);
+ const list=p.querySelector('#noteList');const render=()=>{list.innerHTML=saved().map((n,i)=>`<div class="tile" style="margin:7px 0"><div class="tiny muted">${new Date(n.time).toLocaleString('ar-IQ')}</div><div style="white-space:pre-wrap;margin-top:6px">${escapeHTML(n.text)}</div><button class="danger tiny" data-del="${i}" style="margin-top:8px">حذف</button></div>`).join('')||'<p class="tiny muted">لا توجد ملاحظات بعد.</p>';list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=saved();a.splice(+b.dataset.del,1);localStorage.setItem('nexus_notes',JSON.stringify(a));render()})};
+ p.querySelector('#saveNote').onclick=()=>{const v=p.querySelector('#noteText').value.trim();if(!v)return toast('اكتب الملاحظة أولاً');const a=saved();a.unshift({text:v,time:Date.now()});localStorage.setItem('nexus_notes',JSON.stringify(a));p.querySelector('#noteText').value='';render();toast('تم حفظ الملاحظة')};
+ p.querySelector('#clearNote').onclick=()=>p.querySelector('#noteText').value='';render();return p;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calculatorPanel(){const p=panel('الحاسبة','⌗',`<input id="calcDisplay" inputmode="decimal" placeholder="مثال: 12*(5+3)" dir="ltr"><div class="row">${['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','C'].map(x=>`<button data-key="${x}">${x}</button>`).join('')}</div><p class="tiny muted">حساب محلي بسيط.</p>`,35,125);const d=p.querySelector('#calcDisplay');p.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{let k=b.dataset.key;if(k==='C'){d.value='';return}if(k==='='){try{const expr=d.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[0-9+*/().%\\s-]+$/.test(expr))throw 0;d.value=String(Function('"use strict";return ('+expr+')')())}catch{toast('تأكد من العملية الحسابية')}return}d.value+=({'+':'+','−':'-','×':'*','÷':'/'}[k]??k)})}
+function libraryPanel(){panel('مكتبتي','▧',`<div class="tileGrid"><div class="tile"><b>✧</b>مساحة الأفكار<p class="tiny">مكان لتجميع مشاريعك.</p></div><div class="tile"><b>◈</b>المجسمات<p class="tiny">نضيف استيراد GLB في مرحلة لاحقة.</p></div><div class="tile"><b>▤</b>المستندات<p class="tiny">ملفاتك تبقى على جهازك.</p></div><div class="tile"><b>◎</b>المشاهد<p class="tiny">مساحاتك ثلاثية الأبعاد.</p></div></div><p class="tiny muted">هذه المكتبة واجهة محلية أولية؛ لا يوجد رفع سحابي أو مزامنة حالياً.</p>`,40,120)}
+function settingsPanel(){panel('إعدادات النظام','⚙',`<div class="tile"><b>الأداء</b><p>المشهد ثلاثي الأبعاد يخفّض دقة الرسم تلقائياً على الشاشات الصغيرة.</p></div><div class="tile"><b>الخصوصية</b><p>الملاحظات محفوظة في ذاكرة المتصفح فقط. الكاميرا والصوت لا يعملان إلا بعد ضغطك ومنح الإذن.</p></div><div class="row"><button id="resetAll" class="danger">مسح بيانات NEXUS المحلية</button></div>`,45,110);$('#resetAll').onclick=()=>{if(confirm('هل تريد حذف كل الملاحظات والبيانات المحلية؟')){localStorage.removeItem('nexus_notes');toast('تم مسح الملاحظات المحلية')}}}
+function aboutPanel(){panel('حول NEXUS REALITY','ⓘ',`<h3 style="color:var(--cyan)">NEXUS REALITY 0.2</h3><p>بيئة مكانية تجريبية تجمع واجهة عمل عربية مع مشهد ثلاثي الأبعاد وأدوات محلية.</p><p>المحرك: Three.js · الويب: WebXR · التخزين: LocalStorage</p><p class="tiny muted">الواقع المعزز يعتمد على دعم المتصفح والجهاز وخدمات ARCore. لا يعني تشغيل الكاميرا وحده وجود تتبع مكاني.</p>`,45,110)}
+async function startAR(){
+ if(!navigator.xr){toast('هذا المتصفح لا يوفّر WebXR. جرّب Chrome على جهاز متوافق.');return}
+ try{
+  const supported=await navigator.xr.isSessionSupported('immersive-ar');if(!supported){toast('جهازك أو متصفحك لا يدعم جلسة AR حالياً.');return}
+  const session=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:document.body}});
+  await renderer.xr.setSession(session);arMode=true;world.visible=false;grid.visible=false;starField.visible=false;
+  if(!reticle){reticle=new THREE.Mesh(new THREE.RingGeometry(.08,.11,32),new THREE.MeshBasicMaterial({color:0x6ef0e2,side:THREE.DoubleSide}));reticle.rotation.x=-Math.PI/2;reticle.matrixAutoUpdate=false;scene.add(reticle)}
+  localSpace=await session.requestReferenceSpace('local');const viewer=await session.requestReferenceSpace('viewer');hitSource=await session.requestHitTestSource({space:viewer});
+  session.addEventListener('select',()=>{if(reticle.visible){const obj=new THREE.Mesh(new THREE.DodecahedronGeometry(.12,1),new THREE.MeshStandardMaterial({color:0x78eee0,metalness:.5,roughness:.2,emissive:0x124c4b}));obj.position.setFromMatrixPosition(reticle.matrix);scene.add(obj);toast('تم وضع مجسم في المساحة') }});
+  session.addEventListener('end',()=>{arMode=false;hitSource=null;localSpace=null;world.visible=true;grid.visible=true;starField.visible=true;toast('انتهت جلسة الواقع المعزز')});
+  toast('حرّك الهاتف لمسح السطح، ثم المس الشاشة لوضع مجسم.');
+ }catch(e){console.error(e);toast('تعذّر بدء AR: '+(e.message||'تحقق من الأذونات والتوافق'))}
+}
+async function cameraPreview(){
+ const v=$('#cameraLayer');if(videoStream){videoStream.getTracks().forEach(t=>t.stop());videoStream=null;v.srcObject=null;v.style.display='none';toast('تم إيقاف الكاميرا');return}
+ try{videoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=videoStream;v.style.display='block';toast('الكاميرا تعمل كمعاينة فقط، وليست تتبع AR مكانياً.')}
+ catch(e){toast('تعذّر فتح الكاميرا. تأكد من HTTPS وإذن الكاميرا.')}
+}
+function voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('التعرّف الصوتي غير مدعوم في هذا المتصفح.');return}const r=new SR();r.lang='ar-IQ';r.interimResults=false;r.onresult=e=>{const s=e.results[0][0].transcript;toast('سمعت: '+s);if(/ملاحظ|note/i.test(s))notesPanel();else if(/حاسب|حساب/i.test(s))calculatorPanel();else if(/مكتب|ملف/i.test(s))libraryPanel();else toast('الأمر غير مضاف بعد؛ تم التقاط صوتك فقط.')};r.onerror=()=>toast('لم أستطع التقاط الأمر الصوتي');r.start();toast('تحدث الآن...')}
+function helpPanel(){panel('دليل الاستخدام','؟',`<ol style="line-height:2;padding-right:20px"><li>اسحب شريط النافذة لتحريكها.</li><li>كبّر النافذة من زاويتها إن كان المتصفح يسمح بذلك.</li><li>الملاحظات تحفظ محلياً على الجهاز.</li><li>زر AR يعمل فقط في متصفح وجهاز يدعمان WebXR/ARCore، عبر HTTPS.</li><li>زر الكاميرا يعرض بثاً مباشراً فقط ولا يثبت النوافذ في المكان.</li></ol>`,45,105)}
+function action(a){switch(a){case'home':toast('أهلاً بك في NEXUS REALITY');break;case'notes':notesPanel();break;case'calculator':calculatorPanel();break;case'library':libraryPanel();break;case'ar':startAR();break;case'camera':cameraPreview();break;case'voice':voice();break;case'settings':settingsPanel();break;case'about':aboutPanel();break}}
+$$('[data-action]').forEach(b=>b.addEventListener('click',()=>{action(b.dataset.action);$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.action===b.dataset.action));$('#sidebar').classList.remove('open')}));
+$('#newWindow').onclick=()=>panel('نافذة جديدة','✧',`<p>اختر أداة لإضافتها إلى مساحة العمل.</p><div class="row"><button data-open="notes">ملاحظة</button><button data-open="calculator">حاسبة</button><button data-open="library">مكتبتي</button></div>`,60+Math.random()*80,120+Math.random()*70);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)action(b.dataset.open)});
+$('#helpBtn').onclick=helpPanel;$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+$('#connection').textContent=location.protocol==='https:'?'● اتصال آمن HTTPS':'● وضع محلي';
+</script>
+</body></html>
